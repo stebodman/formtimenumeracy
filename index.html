@@ -156,7 +156,7 @@ const WR=[[2,3,0,0],[2,4,0,1],[1,5,0,2],[0,6,0,3],[0,6,0,4]],wok=(a,d)=>a>0||d>=
 const wz=(n,d,L)=>{const s=String(n);if(L>=3&&s.length>2&&Math.random()<(L-2)*.25){const i=R(1,s.length-2);n=+(s.slice(0,i)+'0'+s.slice(i+1))}return nz(n,d)};
 let PF=[];
 const combos=(a0,a1,d0,d1,ok)=>{const c=[];for(let a=a0;a<=a1;a++)for(let d=d0;d<=d1;d++)if(!ok||ok(a,d))c.push([a,d]);return c};
-const pfSet=c=>{let o=[];while(o.length<10)o=o.concat(c.slice().sort(()=>Math.random()-.5));return o.slice(0,10)};
+const pfSet=c=>{const mkq=()=>{const g={};c.forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x));return Object.values(g).map(a=>a.sort(()=>Math.random()-.5))};let q=mkq();const o=[];while(o.length<10){if(!q.some(a=>a.length))q=mkq();q.forEach(a=>{if(a.length&&o.length<10)o.push(a.pop())})}return o.sort(()=>Math.random()-.5)};
 const gv=(a,d,minM,zm)=>{let m;if(a>0)m=a+d;else m=d-R(0,Math.max(0,Math.min(zm,d-minM)));let n=R(10**(m-1),10**m-1);if(d>0&&n%10===0)n++;return n};
 const fx=(n,d)=>{let s=String(n);if(d){s=s.padStart(d+1,'0');s=s.slice(0,-d)+'.'+s.slice(-d)}return s};
 const rA=(sfm,k,n,d)=>{if(!sfm){const r=rd(n,d,k);return k>0?fx(r/10**(d-k),k):fm(r,d)}const r=sf(n,k),dec=k-String(r).length+d;return dec>0?fx(r/10**(d-dec),dec):fm(r,d)};
@@ -178,8 +178,8 @@ const T=[
 {g:'Rounding',id:'RND1',t:'Round to the nearest whole number',rs:[[1,2,1,1],[1,2,1,2],[1,3,1,3],[1,4,1,4],[2,5,1,5]],f:(s,r,L)=>RV(0,0,s*5+r)},
 {g:'Rounding',id:'RND10',t:'Round to the nearest ten',rs:[[2,3,0,0],[2,3,0,1],[2,4,0,2],[2,5,0,3],[3,6,0,4]],f:(s,r,L)=>RV(0,-1,s*5+r)},
 {g:'Rounding',id:'RND100',t:'Round to the nearest hundred',rs:[[3,3,0,0],[3,4,0,0],[3,4,0,1],[3,5,0,2],[3,6,0,3]],f:(s,r,L)=>RV(0,-2,s*5+r)},
-{g:'Rounding',id:'1dp',t:'Write to one decimal place',rs:[[0,1,2,2],[0,2,2,3],[0,3,2,4],[0,4,2,5],[0,5,2,6]],f:(s,r,L)=>RV(0,1,s*5+r)},
-{g:'Rounding',id:'2dp',t:'Write to two decimal places',rs:[[0,1,3,3],[0,2,3,4],[0,3,3,5],[0,4,3,6],[0,5,3,7]],f:(s,r,L)=>RV(0,2,s*5+r)},
+{g:'Rounding',id:'1dp',t:'Write to one decimal place',rs:[[0,2,2,3],[0,3,2,4],[0,5,2,5],[0,5,2,6],[0,6,2,7]],f:(s,r,L)=>RV(0,1,s*5+r)},
+{g:'Rounding',id:'2dp',t:'Write to two decimal places',rs:[[0,2,3,4],[0,3,3,5],[0,5,3,6],[0,5,3,7],[0,6,3,8]],f:(s,r,L)=>RV(0,2,s*5+r)},
 {g:'Rounding',id:'1sf',t:'Write to one significant figure',rs:[[2,3,0,0],[1,4,1,2],[0,4,0,3],[0,5,0,5],[0,6,0,6]],ok:(a,d)=>(a?a+d:d)>1,f:(s,r,L)=>RV(1,1,s*5+r)},
 {g:'Rounding',id:'3sf',t:'Write to three significant figures',rs:[[4,5,0,0],[3,5,1,2],[0,5,0,4],[0,6,0,6],[0,6,0,7]],ok:(a,d)=>(a?a+d:d)>3,f:(s,r,L)=>RV(1,3,s*5+r)},
 {g:'Powers of ten',id:'x10...',f:(s,r,L)=>{const b=P(XS[L-1]),d=b[2],n=nz(R(b[0],b[1]),d),j=pwj(L);return[fm(n,d)+' x '+j+' = ',sh(n,d,String(j).length-1)]}},
